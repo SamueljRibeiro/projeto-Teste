@@ -1,7 +1,6 @@
 <template>
     <div class="card">
         <DataTable :value="data" showGridlines :rows="10" paginator class="tabela !shadow-1 !bg-gray-100">
-            <div v-if="data">
                 <Column v-for="col in column" :key="col.field" :field="col.field" :header="col.header"
                 class="bg-gray-100 text-black ">
                 <template #body="SlotPorps">
@@ -9,13 +8,7 @@
                         {{ SlotPorps.data[col.field] }}
                     </slot>
                 </template>
-
-
                 </Column>
-            </div>
-            <div v-else>
-                <p>nada</p>
-            </div>
             <Column class="bg-gray-100" header="Ações">
                 <template #body="slotProps">
                     <Button icon="pi pi-trash" variant="outlined" rounded severity="danger"
